@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ObsidianSurvey.Domain/ObsidianSurvey.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ObsidianSurvey.Domain.Tests/ObsidianSurvey.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
