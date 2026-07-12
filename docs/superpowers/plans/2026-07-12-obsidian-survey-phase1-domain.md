@@ -35,7 +35,7 @@
 - Consumes: nothing (first task).
 - Produces: buildable solution; namespace root `ObsidianSurvey.Domain`; test project referencing the domain project with xUnit + FsCheck.Xunit installed.
 
-- [ ] **Step 1: Scaffold solution and projects**
+- [x] **Step 1: Scaffold solution and projects**
 
 Run from `C:\Acensi\obsidian-survey`:
 
@@ -51,7 +51,7 @@ dotnet add tests/ObsidianSurvey.Domain.Tests package FsCheck.Xunit
 
 Delete the template files `src/ObsidianSurvey.Domain/Class1.cs` and `tests/ObsidianSurvey.Domain.Tests/UnitTest1.cs`.
 
-- [ ] **Step 2: Add Directory.Build.props**
+- [x] **Step 2: Add Directory.Build.props**
 
 Create `Directory.Build.props` at repo root:
 
@@ -66,12 +66,12 @@ Create `Directory.Build.props` at repo root:
 </Project>
 ```
 
-- [ ] **Step 3: Verify build and test run**
+- [x] **Step 3: Verify build and test run**
 
 Run: `dotnet test`
 Expected: build succeeds; `0 tests` or template-free pass (no failures).
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```powershell
 git add -A
@@ -103,7 +103,7 @@ git commit -m "feat: scaffold solution with Domain project and test project"
   - `record SurveyDefinition(int SchemaVersion, string Title, IReadOnlyList<Question> Questions, IReadOnlyList<Dimension> Dimensions, IReadOnlyList<ProfileMapping> ProfileMappings)`
   - Test helper `TestDefinitions.WorkStyle()` returning a small valid definition.
 
-- [ ] **Step 1: Write the failing serialization round-trip test**
+- [x] **Step 1: Write the failing serialization round-trip test**
 
 `tests/ObsidianSurvey.Domain.Tests/SerializationTests.cs`:
 
@@ -194,12 +194,12 @@ public static class TestDefinitions
 }
 ```
 
-- [ ] **Step 2: Run test to verify it fails**
+- [x] **Step 2: Run test to verify it fails**
 
 Run: `dotnet test --filter SerializationTests`
 Expected: compile FAILURE — `SurveyDefinition` and related types do not exist.
 
-- [ ] **Step 3: Implement the document model**
+- [x] **Step 3: Implement the document model**
 
 `src/ObsidianSurvey.Domain/SurveyDefinition.cs`:
 
@@ -246,12 +246,12 @@ public sealed record SurveyDefinition(
     IReadOnlyList<ProfileMapping> ProfileMappings);
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 Run: `dotnet test --filter SerializationTests`
 Expected: 2 PASS.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```powershell
 git add -A
@@ -275,7 +275,7 @@ git commit -m "feat(domain): survey definition document model with schema versio
   - `record AnswerIssue(Guid QuestionId, string Code, string Message)` — codes: `required`, `unknown_question`, `unknown_choice`, `too_many_choices`, `number_out_of_bounds`, `regex_mismatch`, `wrong_answer_kind`
   - `static IReadOnlyList<AnswerIssue> AnswerValidator.Validate(SurveyDefinition definition, AnswerSet answers)` — empty list means valid; scoring requires a valid set.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `tests/ObsidianSurvey.Domain.Tests/AnswerValidatorTests.cs`:
 
@@ -386,12 +386,12 @@ public class AnswerValidatorTests
 }
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 Run: `dotnet test --filter AnswerValidatorTests`
 Expected: compile FAILURE — `Answer`, `AnswerSet`, `AnswerValidator` do not exist.
 
-- [ ] **Step 3: Implement**
+- [x] **Step 3: Implement**
 
 `src/ObsidianSurvey.Domain/Answers.cs`:
 
